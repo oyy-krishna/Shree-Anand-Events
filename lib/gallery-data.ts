@@ -1,23 +1,10 @@
 const pictureBase = '/images/Pictures'
-const bridalScene = `${pictureBase}/Lights.jpeg`
-const loungeScene = `${pictureBase}/sitting-area.jpeg`
-const stageScene = `${pictureBase}/stage.jpeg`
-const venueScene = `${pictureBase}/decoration.jpeg`
-const expoEntry = `${pictureBase}/Entrance.jpeg`
-const expoDrape = `${pictureBase}/Wall.jpeg`
 
-export type GalleryCategory =
-  | 'All'
-  | 'Weddings'
-  | 'Haldi'
-  | 'Mehendi'
-  | 'Engagement'
-  | 'Catering'
-  | 'Corporate Events'
+export type GalleryCategory = 'Stages' | 'Entrances' | 'Lounges & Seating' | 'Décor Details'
 
 export type GalleryItem = {
   id: string
-  category: Exclude<GalleryCategory, 'All'>
+  category: GalleryCategory
   title: string
   alt: string
   src: string
@@ -25,69 +12,91 @@ export type GalleryItem = {
   height: number
 }
 
-export const galleryCategories: Array<{ label: GalleryCategory; description: string }> = [
-  { label: 'All', description: 'All events and mood boards' },
-  { label: 'Weddings', description: 'Wedding moments and décor storytelling' },
-  { label: 'Haldi', description: 'Photos coming soon' },
-  { label: 'Mehendi', description: 'Photos coming soon' },
-  { label: 'Engagement', description: 'Photos coming soon' },
-  { label: 'Catering', description: 'Photos coming soon' },
-  { label: 'Corporate Events', description: 'Photos coming soon' },
-]
-
+// Width/height are the real pixel dimensions of each file in public/images/Pictures.
 export const galleryItems: GalleryItem[] = [
   {
-    id: 'wedding-01',
-    category: 'Weddings',
-    title: 'Luxury wedding ambience',
-    alt: 'Wedding décor scene with warm lighting and layered textures',
-    src: bridalScene,
-    width: 1200,
-    height: 900,
+    id: 'stage-peacock-backdrop',
+    category: 'Stages',
+    title: 'Peacock and elephant stage backdrop',
+    alt: 'Wedding stage with painted peacock and elephant panels, crystal chandeliers, hanging greenery and ivory sofas',
+    src: `${pictureBase}/stage.jpeg`,
+    width: 1280,
+    height: 853,
   },
   {
-    id: 'wedding-02',
-    category: 'Weddings',
-    title: 'Premium venue styling',
-    alt: 'Elegant event lounge with warm seating and luxury styling',
-    src: loungeScene,
-    width: 1200,
-    height: 900,
+    id: 'entrance-chandelier-arch',
+    category: 'Entrances',
+    title: 'Chandelier entrance with bead curtains',
+    alt: 'Event entrance framed by burgundy and gold drapes with a chandelier inside a gold bead-string curtain',
+    src: `${pictureBase}/Jhumar.jpeg`,
+    width: 1600,
+    height: 1066,
   },
   {
-    id: 'wedding-03',
-    category: 'Weddings',
-    title: 'Stage story moment',
-    alt: 'Decorative event stage with floral arrangements and warm chandeliers',
-    src: stageScene,
-    width: 1200,
-    height: 900,
+    id: 'entrance-mirror-pegasus',
+    category: 'Entrances',
+    title: 'Mirror-mosaic Pegasus entrance',
+    alt: 'Mirror-mosaic winged horse sculpture under a crystal chandelier in a draped entrance passage',
+    src: `${pictureBase}/Luxuary.jpeg`,
+    width: 1066,
+    height: 1600,
   },
   {
-    id: 'proposal-01',
-    category: 'Weddings',
-    title: 'Premium theme concept',
-    alt: 'Upcoming premium theme proposal with draping, brass details and rich event mood',
-    src: venueScene,
-    width: 1200,
-    height: 900,
+    id: 'entrance-candelabra-walkway',
+    category: 'Entrances',
+    title: 'Candelabra-lined walkway',
+    alt: 'Walkway lined with crystal candelabras, rose petals and hanging chandeliers under pink and gold drapes',
+    src: `${pictureBase}/Entrance.jpeg`,
+    width: 1600,
+    height: 1066,
   },
   {
-    id: 'proposal-02',
-    category: 'Weddings',
-    title: 'Entrance styling concept',
-    alt: 'Luxury event entrance concept with draped fabric and warm welcome styling',
-    src: expoEntry,
-    width: 1200,
-    height: 900,
+    id: 'lounge-burgundy-chandeliers',
+    category: 'Lounges & Seating',
+    title: 'Burgundy-draped guest lounge',
+    alt: 'Guest lounge with beige tufted sofas under burgundy ceiling drapes and rows of crystal chandeliers',
+    src: `${pictureBase}/sitting-area.jpeg`,
+    width: 1280,
+    height: 853,
   },
   {
-    id: 'proposal-03',
-    category: 'Weddings',
-    title: 'Decor texture palette',
-    alt: 'Rich drapery and velvet-inspired decorative styling concept',
-    src: expoDrape,
-    width: 1200,
-    height: 900,
+    id: 'lounge-floral-tables',
+    category: 'Lounges & Seating',
+    title: 'Outdoor seating with floral centrepieces',
+    alt: 'Outdoor event seating with mirrored tables, mixed flower centrepieces and draped side walls',
+    src: `${pictureBase}/decoration.jpeg`,
+    width: 1280,
+    height: 853,
+  },
+  {
+    id: 'detail-chandelier-canopy',
+    category: 'Décor Details',
+    title: 'Chandeliers under a draped canopy',
+    alt: 'Crystal chandeliers hanging beneath a crisscrossed burgundy fabric ceiling at night',
+    src: `${pictureBase}/Lights.jpeg`,
+    width: 1280,
+    height: 853,
+  },
+  {
+    id: 'detail-candelabra-velvet',
+    category: 'Décor Details',
+    title: 'Candelabra against embroidered velvet',
+    alt: 'Crystal candelabra and flower arrangement on a mirrored console in front of an embroidered burgundy velvet wall',
+    src: `${pictureBase}/Wall.jpeg`,
+    width: 1280,
+    height: 853,
+  },
+  {
+    id: 'detail-brass-nandi',
+    category: 'Décor Details',
+    title: 'Brass Nandi accent',
+    alt: 'Polished brass Nandi sculpture used as a traditional décor accent at an event venue',
+    src: `${pictureBase}/unique.jpeg`,
+    width: 1280,
+    height: 853,
   },
 ]
+
+export const galleryCategories: GalleryCategory[] = Array.from(
+  new Set(galleryItems.map((item) => item.category)),
+)
