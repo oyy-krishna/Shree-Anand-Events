@@ -15,7 +15,8 @@ const noida = { '@type': 'City', name: 'Noida' } as const
 export function businessSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'EventPlanner',
+    // schema.org has no event-planner/caterer subtype of LocalBusiness, so use LocalBusiness itself.
+    '@type': 'LocalBusiness',
     '@id': BUSINESS_ID,
     name: BRAND_NAME,
     url: SITE_URL,
