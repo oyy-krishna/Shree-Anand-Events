@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Shree Anand Caterers & Decorators' }],
   creator: 'Shree Anand Caterers & Decorators',
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shreeanandevents.com',
   ),
   openGraph: {
     type: 'website',

@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         destination: '/:path+',
         permanent: true,
       },
+      {
+        source: '/gallery',
+        destination: '/pictures',
+        permanent: true,
+      },
     ]
   },
 
