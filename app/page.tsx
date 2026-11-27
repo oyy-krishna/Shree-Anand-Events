@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { CTABand } from '../components/ui/CTABand'
 import { Card } from '../components/ui/Card'
@@ -86,11 +87,14 @@ export default function HomePage() {
                 </div>
                 <div className="mt-4 rounded-[1rem] border border-[var(--color-gold-primary)]/30 bg-[var(--color-burgundy)]/80 p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-gold-primary)]">
-                    Premium Theme
+                    From our work
                   </p>
-                  <p className="mt-2 text-lg font-medium text-[var(--color-white)]">India Expo Mart Lawn</p>
+                  <p className="mt-2 text-lg font-medium text-[var(--color-white)]">Chandelier entrance</p>
                   <p className="mt-2 text-sm text-[var(--color-white)]/75">
-                    Upcoming concept styling with layered drapes, warm brass accents and signature hospitality flow.
+                    Burgundy and gold drapes framing a chandelier inside a gold bead curtain.{' '}
+                    <Link href="/pictures" className="text-[var(--color-gold-primary)] underline underline-offset-4">
+                      See more pictures
+                    </Link>
                   </p>
                 </div>
               </div>

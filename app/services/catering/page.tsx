@@ -16,33 +16,10 @@ export const metadata: Metadata = pageMetadata({
   path: '/services/catering',
 })
 
-const placeholderCards = [
-  {
-    title: 'Cuisine options',
-    text: '[NEEDS CLIENT CONFIRMATION: cuisine types, regional specialties and menus should be confirmed before publishing specific offerings.]',
-  },
-  {
-    title: 'Sample menu',
-    text: '[NEEDS CLIENT CONFIRMATION: sample menu / course structure / meal flow is not yet available and must be reviewed before use.]',
-  },
-  {
-    title: 'Buffet setups',
-    text: '[NEEDS CLIENT CONFIRMATION: buffet layout styles and serving formats should be confirmed before going live.]',
-  },
-  {
-    title: 'Customization',
-    text: '[NEEDS CLIENT CONFIRMATION: customisation options, guest counts and meal styling rules still need client approval.]',
-  },
-]
-
 const faqs = [
   {
     question: 'Can the catering service be tailored to my event style?',
     answer: 'Yes. The setup and serving format can be aligned with your event scale, guest count and celebration style once the final requirements are confirmed.',
-  },
-  {
-    question: 'Do you provide buffet or plated meal setups?',
-    answer: '[NEEDS CLIENT CONFIRMATION: buffet and serving models require final review before publication as a definite offering.]',
   },
   {
     question: 'Can I request a quote for a custom menu?',
@@ -61,21 +38,6 @@ export default function CateringPage() {
           title="Wedding caterers in Noida, planned around your guests"
           description="The catering experience should feel generous, comfortable and polished from the first welcome to the final course."
         >
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {placeholderCards.map((item) => (
-              <Card key={item.title} className="p-6">
-                <h3 className="text-2xl text-[var(--color-near-black)]">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-[var(--color-burgundy)]/80">{item.text}</p>
-              </Card>
-            ))}
-          </div>
-        </Section>
-
-        <Section
-          eyebrow="Service approach"
-          title="Guest experience remains central to every catering plan"
-          description="The final catering experience should suit the event structure, venue flow and the way your guests will move through the celebration."
-        >
           <div className="grid gap-6 lg:grid-cols-2">
             <Card className="p-6">
               <h3 className="text-2xl text-[var(--color-near-black)]">Hospitality flow</h3>
@@ -87,9 +49,9 @@ export default function CateringPage() {
               </ul>
             </Card>
             <Card className="p-6">
-              <h3 className="text-2xl text-[var(--color-near-black)]">Customization</h3>
+              <h3 className="text-2xl text-[var(--color-near-black)]">Planned around your event</h3>
               <p className="mt-4 text-sm leading-7 text-[var(--color-burgundy)]/80">
-                [NEEDS CLIENT CONFIRMATION: final meal and service customisation details must be reviewed before they are treated as factual offerings on the public site.]
+                The final catering experience should suit the event structure, venue flow and the way your guests will move through the celebration. Share your guest count, venue and event format, and the team will shape the menu and service plan with you.
               </p>
             </Card>
           </div>

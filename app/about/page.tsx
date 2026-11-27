@@ -29,11 +29,6 @@ const values = [
   },
 ]
 
-const teamNotes = [
-  'Mr Sunil Anand and Mr Vivek Anand lead the business with a focus on planning, coordination and décor-led execution.',
-  '[NEEDS CLIENT CONFIRMATION: founder portrait and team profile photography is still pending final approval before publication.]',
-  '[NEEDS CLIENT CONFIRMATION: exact years of experience and founding details beyond the current logo wording should be confirmed before using them as headline claims.]',
-]
 
 export default function AboutPage() {
   return (
@@ -108,24 +103,12 @@ export default function AboutPage() {
             <Card className="p-6">
               <h3 className="text-2xl text-[var(--color-near-black)]">Experience and leadership</h3>
               <p className="mt-4 text-sm leading-7 text-[var(--color-burgundy)]/80">
-                [NEEDS CLIENT CONFIRMATION: current wording should be validated against the logo and company deck before using as a published headline claim.]
+                Since 1985 the business has served 2500+ clients across 2000+ events, with a 400+ member team. Mr Sunil Anand and Mr Vivek Anand lead the business with a focus on planning, coordination and décor-led execution.
               </p>
             </Card>
           </div>
         </Section>
 
-        <Section
-          eyebrow="The team"
-          title="Founders-led, detail-focused and guest-first"
-        >
-          <div className="grid gap-6 md:grid-cols-3">
-            {teamNotes.map((note) => (
-              <Card key={note} className="p-6">
-                <p className="text-sm leading-7 text-[var(--color-burgundy)]/80">{note}</p>
-              </Card>
-            ))}
-          </div>
-        </Section>
       </main>
     </>
   )

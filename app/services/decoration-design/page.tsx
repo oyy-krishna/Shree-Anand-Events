@@ -33,10 +33,6 @@ const faqs = [
     answer: 'Yes. Concept direction can be shaped around your palette, venue mood and the storytelling you want guests to remember.',
   },
   {
-    question: 'Do you offer setup concepts for haldi, mehendi and engagement events?',
-    answer: '[NEEDS CLIENT CONFIRMATION: specific photo categories and ceremony-specific décor packages still need final client approval before they are presented as a published service.]',
-  },
-  {
     question: 'Can you work with our venue and event structure?',
     answer: 'Yes. Venue layout, visual hierarchy and décor planning are coordinated to work with your available spaces and event flow.',
   },

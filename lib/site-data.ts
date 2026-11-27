@@ -77,12 +77,7 @@ export const homeFaqs = [
   {
     question: 'What services does Shree Anand cover?',
     answer:
-      'The company offers wedding planning, catering, decoration and event management services, with a one-stop approach for celebrations across Noida and surrounding regions.',
-  },
-  {
-    question: 'Do you plan events outside of Noida?',
-    answer:
-      '[NEEDS CLIENT CONFIRMATION: confirm service-area coverage beyond Noida and nearby cities before publishing as a fact.]',
+      'The company offers wedding planning, catering, decoration and event management services, with a one-stop approach for celebrations in Noida.',
   },
   {
     question: 'Can I request a custom event quote?',

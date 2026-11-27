@@ -44,10 +44,6 @@ const faqs = [
     question: 'Do you help coordinate venue and décor choices?',
     answer: 'Yes. Venue support and aesthetic direction are part of the planning process, with decisions aligned to your preferences and event requirements.',
   },
-  {
-    question: 'How early should I reach out?',
-    answer: '[NEEDS CLIENT CONFIRMATION: ideal lead times should be confirmed before publishing a fixed booking window.]',
-  },
 ]
 
 export default function WeddingPlanningPage() {

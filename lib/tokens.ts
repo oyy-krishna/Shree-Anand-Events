@@ -64,7 +64,7 @@ export const businessStats = {
   decorSetups: '100+',
   // F1 confirmed 14 Oct 2026 — use "Since 1985" (not "25+ years")
   sinceYear: 1985,
-  // Stats still need accuracy confirmation — see docs/content-todo.md F5
+  // Stats confirmed by the client on 27-11-2026
 } as const
 
 // ── Contact details ───────────────────────────────────────────────────────────

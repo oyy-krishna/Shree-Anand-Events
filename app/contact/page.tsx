@@ -39,9 +39,9 @@ export default function ContactPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-2xl text-[var(--color-near-black)]">Response expectations</h3>
+                <h3 className="text-2xl text-[var(--color-near-black)]">What happens next</h3>
                 <p className="mt-4 text-sm leading-7 text-[var(--color-burgundy)]/80">
-                  [NEEDS CLIENT CONFIRMATION: expected response time should be confirmed before publishing a fixed service promise.] We respond to enquiries promptly and will discuss your event requirements, date and venue details before finalising the planning approach.
+                  We will discuss your event requirements, date and venue details with you before finalising the planning approach.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Button href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hello Shree Anand, I would like to plan an event.')}`} external>WhatsApp us</Button>
