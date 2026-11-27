@@ -7,6 +7,8 @@ import { FAQAccordion } from '../components/ui/FAQAccordion'
 import { Section } from '../components/ui/Section'
 import { StatsRow } from '../components/ui/StatsRow'
 import { Button } from '../components/ui/Button'
+import { JsonLd } from '../components/seo/JsonLd'
+import { faqSchema } from '../lib/schema'
 import { pageMetadata } from '../lib/seo'
 import { galleryHighlights, heroImageData, homeFaqs, services, stats } from '../lib/site-data'
 
@@ -205,6 +207,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-3xl">
             <FAQAccordion items={homeFaqs} />
           </div>
+          <JsonLd data={faqSchema(homeFaqs)} />
         </Section>
       </main>
     </>

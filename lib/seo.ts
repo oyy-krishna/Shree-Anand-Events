@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 
 export const BRAND_NAME = 'Shree Anand Caterers & Decorators'
 
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shreeanandevents.com').replace(/\/$/, '')
+
 // 1200x630 (1.91:1) crop of public/images/Pictures/Jhumar.jpeg, the size social platforms expect.
 export const DEFAULT_OG_IMAGE = {
   url: '/images/og/shree-anand-og.jpg',

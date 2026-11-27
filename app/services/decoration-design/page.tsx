@@ -5,6 +5,8 @@ import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { FAQAccordion } from '../../../components/ui/FAQAccordion'
 import { Section } from '../../../components/ui/Section'
+import { JsonLd } from '../../../components/seo/JsonLd'
+import { faqSchema, serviceSchema } from '../../../lib/schema'
 import { pageMetadata } from '../../../lib/seo'
 
 export const metadata: Metadata = pageMetadata({
@@ -84,6 +86,15 @@ export default function DecorationDesignPage() {
           <div className="mx-auto max-w-3xl">
             <FAQAccordion items={faqs} />
           </div>
+          <JsonLd data={faqSchema(faqs)} />
+          <JsonLd
+            data={serviceSchema({
+              name: 'Wedding Decoration in Noida',
+              serviceType: 'Wedding decoration',
+              description: 'Wedding and event decoration in Noida, including entrances, stages, mandaps, guest lounges and chandelier lighting.',
+              path: '/services/decoration-design',
+            })}
+          />
         </Section>
 
         <div className="container section-pad pt-0">

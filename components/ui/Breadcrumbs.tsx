@@ -1,5 +1,8 @@
 import Link from 'next/link'
 
+import { breadcrumbSchema } from '../../lib/schema'
+import { JsonLd } from '../seo/JsonLd'
+
 type BreadcrumbsProps = {
   items: Array<{ label: string; href?: string }>
 }
@@ -23,6 +26,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
           ))}
         </ol>
       </div>
+      <JsonLd data={breadcrumbSchema(items)} />
     </nav>
   )
 }

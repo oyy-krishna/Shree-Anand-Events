@@ -6,6 +6,8 @@ import { Breadcrumbs } from '../../../components/ui/Breadcrumbs'
 import { Card } from '../../../components/ui/Card'
 import { Section } from '../../../components/ui/Section'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '../../../lib/blog-data'
+import { JsonLd } from '../../../components/seo/JsonLd'
+import { blogPostingSchema } from '../../../lib/schema'
 import { pageMetadata } from '../../../lib/seo'
 
 export function generateStaticParams() {
@@ -77,6 +79,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · {post.readTime} · {post.author}
             </p>
             <article className="mt-8">{renderMarkdown(post.content)}</article>
+            <JsonLd data={blogPostingSchema(post)} />
           </div>
         </Section>
 
