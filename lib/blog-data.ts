@@ -10,6 +10,8 @@ export type BlogPostCategory =
 export type BlogPost = {
   slug: string
   title: string
+  /** Optional shorter <title> (the brand suffix is added) when the H1 title is too long for search results. */
+  seoTitle?: string
   description: string
   category: BlogPostCategory
   date: string
@@ -56,6 +58,7 @@ export function getAllPosts(): BlogPost[] {
       return {
         slug: file.replace(/\.mdx$/, ''),
         title: frontmatter.title || 'Untitled post',
+        seoTitle: frontmatter.seoTitle || undefined,
         description: frontmatter.description || '',
         category: (frontmatter.category as BlogPostCategory) || 'Planning advice',
         date: frontmatter.date || '2026-10-14',

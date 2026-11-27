@@ -9,9 +9,9 @@ import { cateringOccasions, menuSections } from '../../../../lib/menu-data'
 import { pageMetadata } from '../../../../lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Wedding Catering Menu Ideas | Shree Anand Caterers & Decorators',
+  title: 'Catering Menu | Shree Anand Caterers & Decorators, Noida',
   description:
-    'Wedding catering menu ideas from Shree Anand in Noida: welcome drinks, chaat, Punjabi and Rajasthani counters, live pasta, Pan-Asian, desserts and live stalls.',
+    'The full Shree Anand catering menu for weddings and parties in Noida: welcome drinks, chaat, Punjabi and Rajasthani counters, live pasta, Pan-Asian and desserts.',
   path: '/services/catering/menu',
 })
 
@@ -30,7 +30,7 @@ export default function CateringMenuPage() {
         <Section
           headingLevel={1}
           eyebrow="Premium catering menu"
-          title="Wedding catering menu ideas from our kitchen"
+          title="Our catering menu for weddings and parties"
           description="This is the menu we cater from for weddings, receptions and parties in Noida. Use it to plan the welcome drinks, snacks, counters, main course and desserts for your event, then share your guest count and we will help you shape the final spread."
         >
           <div className="flex flex-wrap gap-2">
@@ -84,7 +84,8 @@ export default function CateringMenuPage() {
             <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-gold-primary)]">Plan your menu</p>
             <h2 className="mt-3 text-3xl text-[var(--color-white)]">Tell us your guest count and event, and we will build the menu with you.</h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--color-white)]/80">
-              Pair the food with the setting: see our <Link href="/services/decoration-design" className="text-[var(--color-gold-primary)] underline underline-offset-4">wedding decoration</Link> work, or read how we approach{' '}
+              Not sure where to start? Read our{' '}
+              <Link href="/blog/wedding-catering-menu-ideas" className="text-[var(--color-gold-primary)] underline underline-offset-4">wedding catering menu ideas</Link> guide. Pair the food with the setting: see our <Link href="/services/decoration-design" className="text-[var(--color-gold-primary)] underline underline-offset-4">wedding decoration</Link> work, or read how we approach{' '}
               <Link href="/services/catering" className="text-[var(--color-gold-primary)] underline underline-offset-4">wedding catering in Noida</Link>.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">

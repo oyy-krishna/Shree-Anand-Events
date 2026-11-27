@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { Markdown } from '../../../components/blog/Markdown'
 import { Breadcrumbs } from '../../../components/ui/Breadcrumbs'
 import { Card } from '../../../components/ui/Card'
 import { Section } from '../../../components/ui/Section'
@@ -25,37 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return pageMetadata({
-    title: `${post.title} | Shree Anand`,
+    title: `${post.seoTitle ?? post.title} | Shree Anand`,
     description: post.description,
     path: `/blog/${post.slug}`,
     type: 'article',
     publishedTime: post.date,
-  })
-}
-
-function renderMarkdown(content: string) {
-  const blocks = content
-    .split(/\n\n+/)
-    .filter(Boolean)
-
-  return blocks.map((block, index) => {
-    if (block.startsWith('# ')) {
-      return <h2 key={index} className="mt-8 mb-4 text-3xl text-[var(--color-near-black)]">{block.replace('# ', '')}</h2>
-    }
-
-    if (block.startsWith('## ')) {
-      return <h3 key={index} className="mt-8 mb-4 text-2xl text-[var(--color-near-black)]">{block.replace('## ', '')}</h3>
-    }
-
-    if (block.startsWith('> ')) {
-      return <blockquote key={index} className="my-6 border-l-4 border-[var(--color-gold-primary)] bg-[var(--color-cream)] px-5 py-4 text-sm italic text-[var(--color-burgundy)]/80">{block.replace('> ', '')}</blockquote>
-    }
-
-    if (block.startsWith('- ')) {
-      return <li key={index} className="ml-6 list-disc text-sm leading-7 text-[var(--color-burgundy)]/80">{block.replace('- ', '')}</li>
-    }
-
-    return <p key={index} className="mt-4 text-base leading-8 text-[var(--color-burgundy)]/80">{block}</p>
   })
 }
 
@@ -78,7 +53,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="text-sm uppercase tracking-[0.12em] text-[var(--color-gold-dark)]">
               {new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · {post.readTime} · {post.author}
             </p>
-            <article className="mt-8">{renderMarkdown(post.content)}</article>
+            <article className="mt-8">
+              <Markdown content={post.content} title={post.title} />
+            </article>
             <JsonLd data={blogPostingSchema(post)} />
           </div>
         </Section>

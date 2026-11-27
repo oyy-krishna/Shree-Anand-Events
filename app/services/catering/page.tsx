@@ -103,8 +103,14 @@ export default function CateringPage() {
               </Card>
             ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button href="/services/catering/menu">View the full catering menu</Button>
+            <Link
+              href="/blog/wedding-catering-menu-ideas"
+              className="text-sm font-medium text-[var(--color-gold-dark)] underline underline-offset-4 hover:text-[var(--color-burgundy)]"
+            >
+              Read our wedding catering menu ideas guide
+            </Link>
           </div>
         </Section>
 
