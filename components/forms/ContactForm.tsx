@@ -1,20 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 
-type FormState = {
-  name: string
-  phone: string
-  eventType: string
-  eventDate: string
-  guestCount: string
-  message: string
-  website: string
-}
+import { EVENT_TYPES, LIMITS, todayInIndia, validateEnquiry, type EnquiryErrors, type EnquiryInput } from '../../lib/enquiry'
 
-const initialState: FormState = {
+const initialState: EnquiryInput & { website: string } = {
   name: '',
   phone: '',
+  email: '',
   eventType: '',
   eventDate: '',
   guestCount: '',
@@ -22,190 +15,195 @@ const initialState: FormState = {
   website: '',
 }
 
-export function ContactForm() {
-  const [form, setForm] = useState<FormState>(initialState)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string; fallbackLinks?: { whatsapp: string; mailto: string } } | null>(null)
+type Status =
+  | { type: 'success'; message: string }
+  | { type: 'error'; message: string; fallback?: { whatsapp: string; mailto: string } }
 
-  const handleChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
-  ) => {
+const inputClass =
+  'mt-2 w-full rounded-md border bg-[var(--color-cream)] px-3 py-3 text-[var(--color-near-black)] aria-[invalid=true]:border-red-600 border-[var(--color-cream-border)]'
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return message ? (
+    <span id={id} className="mt-1 block text-xs font-normal text-red-700">
+      {message}
+    </span>
+  ) : null
+}
+
+export function ContactForm() {
+  const [form, setForm] = useState(initialState)
+  const [errors, setErrors] = useState<EnquiryErrors>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [status, setStatus] = useState<Status | null>(null)
+  const startedAt = useRef(0)
+
+  useEffect(() => {
+    // Set after hydration so the server-rendered HTML never depends on the current time.
+    startedAt.current = Date.now()
+  }, [])
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = event.target
     setForm((current) => ({ ...current, [name]: value }))
+    if (errors[name as keyof EnquiryErrors]) setErrors((current) => ({ ...current, [name]: undefined }))
   }
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setStatus(null)
 
-    const requiredFields = [form.name, form.phone, form.eventType, form.eventDate, form.guestCount, form.message]
-    if (requiredFields.some((value) => !value.trim())) {
-      setStatus({ type: 'error', message: 'Please complete all required fields before submitting.' })
-      return
-    }
-
-    if (form.website) {
-      setStatus({ type: 'error', message: 'Spam protection blocked this submission.' })
+    const found = validateEnquiry(form)
+    setErrors(found)
+    if (Object.keys(found).length > 0) {
+      setStatus({ type: 'error', message: 'Please correct the highlighted fields.' })
       return
     }
 
     setIsSubmitting(true)
-
     try {
       const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, startedAt: startedAt.current }),
       })
-
       const payload = (await response.json()) as {
         success: boolean
         message: string
+        errors?: EnquiryErrors
         fallback?: { whatsapp: string; mailto: string }
       }
 
-      if (!response.ok || !payload.success) {
-        throw new Error(payload.message || 'Submission failed.')
+      if (response.ok && payload.success) {
+        setStatus({ type: 'success', message: payload.message })
+        setForm(initialState)
+        startedAt.current = Date.now()
+        return
       }
-
-      setStatus({
-        type: 'success',
-        message: payload.message,
-        fallbackLinks: payload.fallback,
-      })
-      setForm(initialState)
-    } catch (error) {
+      if (payload.errors) setErrors(payload.errors)
+      setStatus({ type: 'error', message: payload.message, fallback: payload.fallback })
+    } catch {
       setStatus({
         type: 'error',
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Something went wrong while sending your enquiry. Please call or WhatsApp instead.',
+        message: 'Something went wrong while sending your enquiry. Please call or WhatsApp us instead.',
       })
     } finally {
       setIsSubmitting(false)
     }
   }
 
+  const field = (name: keyof EnquiryInput) => ({
+    name,
+    id: `enquiry-${name}`,
+    value: form[name],
+    onChange: handleChange,
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `enquiry-${name}-error` : undefined,
+    className: inputClass,
+  })
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-[1.5rem] border border-[var(--color-cream-border)] bg-[var(--color-white)] p-6 shadow-[var(--shadow-card)]" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-5 rounded-[1.5rem] border border-[var(--color-cream-border)] bg-[var(--color-white)] p-6 shadow-[var(--shadow-card)]"
+      noValidate
+    >
       <div className="grid gap-5 md:grid-cols-2">
         <label className="block text-sm font-medium text-[var(--color-burgundy)]">
           Full name
-          <input
-            type="text"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            className="mt-2 w-full rounded-md border border-[var(--color-cream-border)] bg-[var(--color-cream)] px-3 py-3 text-[var(--color-near-black)]"
-            placeholder="Your name"
-            required
-          />
+          <input {...field('name')} type="text" autoComplete="name" maxLength={LIMITS.name} placeholder="Your name" required />
+          <FieldError id="enquiry-name-error" message={errors.name} />
         </label>
 
         <label className="block text-sm font-medium text-[var(--color-burgundy)]">
           Phone number
-          <input
-            type="tel"
-            name="phone"
-            value={form.phone}
-            onChange={handleChange}
-            className="mt-2 w-full rounded-md border border-[var(--color-cream-border)] bg-[var(--color-cream)] px-3 py-3 text-[var(--color-near-black)]"
-            placeholder="+91 98xxx xxxxx"
-            required
-          />
+          <input {...field('phone')} type="tel" autoComplete="tel" inputMode="tel" maxLength={16} placeholder="+91 98xxx xxxxx" required />
+          <FieldError id="enquiry-phone-error" message={errors.phone} />
+        </label>
+
+        <label className="block text-sm font-medium text-[var(--color-burgundy)]">
+          Email <span className="font-normal text-[var(--color-burgundy)]/70">(optional)</span>
+          <input {...field('email')} type="email" autoComplete="email" maxLength={LIMITS.email} placeholder="you@example.com" />
+          <FieldError id="enquiry-email-error" message={errors.email} />
         </label>
 
         <label className="block text-sm font-medium text-[var(--color-burgundy)]">
           Event type
-          <select
-            name="eventType"
-            value={form.eventType}
-            onChange={handleChange}
-            className="mt-2 w-full rounded-md border border-[var(--color-cream-border)] bg-[var(--color-cream)] px-3 py-3 text-[var(--color-near-black)]"
-            required
-          >
+          <select {...field('eventType')} required>
             <option value="">Select an event</option>
-            <option value="Wedding">Wedding</option>
-            <option value="Catering">Catering</option>
-            <option value="Decoration & Design">Decoration &amp; Design</option>
-            <option value="Corporate Event">Corporate event</option>
-            <option value="Birthday">Birthday</option>
-            <option value="Other">Other</option>
+            {EVENT_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
           </select>
+          <FieldError id="enquiry-eventType-error" message={errors.eventType} />
         </label>
 
         <label className="block text-sm font-medium text-[var(--color-burgundy)]">
           Event date
           <input
+            {...field('eventDate')}
             type="date"
-            name="eventDate"
-            value={form.eventDate}
-            onChange={handleChange}
-            className="mt-2 w-full rounded-md border border-[var(--color-cream-border)] bg-[var(--color-cream)] px-3 py-3 text-[var(--color-near-black)]"
+            // Block past dates in the picker; set on focus so the static HTML has no date baked in.
+            onFocus={(event) => {
+              event.currentTarget.min = todayInIndia()
+            }}
             required
           />
+          <FieldError id="enquiry-eventDate-error" message={errors.eventDate} />
         </label>
 
-        <label className="block text-sm font-medium text-[var(--color-burgundy)] md:col-span-2">
+        <label className="block text-sm font-medium text-[var(--color-burgundy)]">
           Guest count
-          <input
-            type="number"
-            min="1"
-            name="guestCount"
-            value={form.guestCount}
-            onChange={handleChange}
-            className="mt-2 w-full rounded-md border border-[var(--color-cream-border)] bg-[var(--color-cream)] px-3 py-3 text-[var(--color-near-black)]"
-            placeholder="Approximate guest count"
-            required
-          />
+          <input {...field('guestCount')} type="number" inputMode="numeric" min={1} max={LIMITS.maxGuests} placeholder="Approximate guest count" required />
+          <FieldError id="enquiry-guestCount-error" message={errors.guestCount} />
         </label>
       </div>
 
       <label className="block text-sm font-medium text-[var(--color-burgundy)]">
         Tell us about your event
         <textarea
-          name="message"
-          value={form.message}
-          onChange={handleChange}
-          className="mt-2 min-h-32 w-full rounded-md border border-[var(--color-cream-border)] bg-[var(--color-cream)] px-3 py-3 text-[var(--color-near-black)]"
+          {...field('message')}
+          className={`${inputClass} min-h-32`}
+          maxLength={LIMITS.message}
           placeholder="Tell us about your venue, vision, size and any special requests."
           required
         />
+        <FieldError id="enquiry-message-error" message={errors.message} />
       </label>
 
+      {/* Honeypot: hidden from people, often filled in by bots. */}
       <div className="hidden" aria-hidden="true">
         <label>
           Leave this blank
-          <input
-            type="text"
-            name="website"
-            tabIndex={-1}
-            autoComplete="off"
-            value={form.website}
-            onChange={handleChange}
-          />
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={handleChange} />
         </label>
       </div>
 
-      {status ? (
-        <div
-          className={status.type === 'success' ? 'rounded-md border border-emerald-600 bg-emerald-50 p-4 text-sm text-emerald-700' : 'rounded-md border border-red-600 bg-red-50 p-4 text-sm text-red-700'}
-          role="status"
-        >
-          <p>{status.message}</p>
-          {status.fallbackLinks ? (
-            <div className="mt-3 flex flex-wrap gap-3">
-              <a href={status.fallbackLinks.whatsapp} target="_blank" rel="noreferrer" className="font-medium underline">
-                Open WhatsApp
-              </a>
-              <a href={status.fallbackLinks.mailto} className="font-medium underline">
-                Send email
-              </a>
-            </div>
-          ) : null}
-        </div>
-      ) : null}
+      <div aria-live="polite">
+        {status ? (
+          <div
+            className={
+              status.type === 'success'
+                ? 'rounded-md border border-emerald-600 bg-emerald-50 p-4 text-sm text-emerald-800'
+                : 'rounded-md border border-red-600 bg-red-50 p-4 text-sm text-red-800'
+            }
+            role={status.type === 'error' ? 'alert' : 'status'}
+          >
+            <p>{status.message}</p>
+            {status.type === 'error' && status.fallback ? (
+              <div className="mt-3 flex flex-wrap gap-3">
+                <a href={status.fallback.whatsapp} target="_blank" rel="noopener noreferrer" className="font-medium underline">
+                  Send on WhatsApp
+                </a>
+                <a href={status.fallback.mailto} className="font-medium underline">
+                  Send by email
+                </a>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
 
       <button
         type="submit"
