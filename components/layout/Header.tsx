@@ -12,11 +12,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-gold-primary)]/30 bg-[var(--color-burgundy)]/95 backdrop-blur-sm">
       <div className="container flex items-center justify-between py-3">
-        <Link href="/" className="flex items-center gap-3" aria-label="Shree Anand home">
+        <Link href="/" className="flex items-center gap-3" aria-label="Shree Anand Caterers & Decorators, home">
           <div className="relative h-12 w-12 overflow-hidden rounded-full border border-[var(--color-gold-primary)] bg-[var(--color-cream)] p-1 shadow-[var(--shadow-gold)]">
             <Image
               src="/images/logo/shree-anand-crest-logo.jpg"
-              alt="Shree Anand crest logo"
+              alt=""
               fill
               className="object-cover"
             />
@@ -26,7 +26,7 @@ export function Header() {
               Shree Anand
             </div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-white)]/80">
-              Wedding Planner
+              Caterers &amp; Decorators
             </div>
           </div>
         </Link>

@@ -6,6 +6,7 @@ import { Breadcrumbs } from '../../../components/ui/Breadcrumbs'
 import { Card } from '../../../components/ui/Card'
 import { Section } from '../../../components/ui/Section'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '../../../lib/blog-data'
+import { pageMetadata } from '../../../lib/seo'
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }))
@@ -21,13 +22,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
 
-  return {
-    title: post.title,
+  return pageMetadata({
+    title: `${post.title} | Shree Anand`,
     description: post.description,
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-    },
-  }
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    publishedTime: post.date,
+  })
 }
 
 function renderMarkdown(content: string) {
@@ -70,7 +71,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <>
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: post.title }]} />
       <main>
-        <Section eyebrow={post.category} title={post.title} description={post.description}>
+        <Section headingLevel={1} eyebrow={post.category} title={post.title} description={post.description}>
           <div className="mx-auto max-w-3xl">
             <p className="text-sm uppercase tracking-[0.12em] text-[var(--color-gold-dark)]">
               {new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · {post.readTime} · {post.author}

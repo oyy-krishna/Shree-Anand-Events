@@ -5,11 +5,14 @@ import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { FAQAccordion } from '../../../components/ui/FAQAccordion'
 import { Section } from '../../../components/ui/Section'
+import { pageMetadata } from '../../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Decoration & Design',
-  description: 'Premium décor and design styling for entrances, mandaps, stage settings, lounge spaces and event storytelling.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Wedding Decorators in Noida | Shree Anand Caterers & Decorators',
+  description:
+    'Wedding decorators in Noida for entrances, stages, mandaps, lounges and chandelier lighting. See our real décor work and ask Shree Anand for a decoration quote.',
+  path: '/services/decoration-design',
+})
 
 const decorFocus = [
   'Main entrance styling and welcome moments',
@@ -43,8 +46,9 @@ export default function DecorationDesignPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Decoration & Design' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="Decoration & Design"
-          title="Design stories that feel rich, warm and deeply personal"
+          title="Wedding decorators in Noida for stages, mandaps and entrances"
           description="From luxe entrances to stage moments and guest lounge styling, the décor language should feel immersive without ever losing calm elegance."
         >
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

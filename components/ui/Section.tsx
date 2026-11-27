@@ -8,6 +8,8 @@ type SectionProps = {
   align?: 'left' | 'center'
   children: ReactNode
   className?: string
+  /** Use 1 for the first section of a page so the page has exactly one H1. */
+  headingLevel?: 1 | 2
 }
 
 export function Section({
@@ -18,8 +20,10 @@ export function Section({
   align = 'left',
   children,
   className = '',
+  headingLevel = 2,
 }: SectionProps) {
   const alignmentClassName = align === 'center' ? 'mx-auto text-center' : ''
+  const Heading = headingLevel === 1 ? 'h1' : 'h2'
 
   return (
     <section id={id} className={`section-pad ${className}`}>
@@ -30,7 +34,7 @@ export function Section({
               {eyebrow}
             </p>
           ) : null}
-          <h2 className="text-h2 text-[var(--color-near-black)]">{title}</h2>
+          <Heading className="text-h2 text-[var(--color-near-black)]">{title}</Heading>
           {description ? (
             <p className="mt-4 text-body-lg text-[var(--color-burgundy)]/80">
               {description}

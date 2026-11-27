@@ -49,7 +49,8 @@ export function getAllPosts(): BlogPost[] {
   return files
     .map((file) => {
       const filePath = path.join(BLOG_DIR, file)
-      const markdown = fs.readFileSync(filePath, 'utf8')
+      // Normalise CRLF (Windows checkouts) so the frontmatter regex and paragraph splitting work everywhere.
+      const markdown = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n')
       const { frontmatter, content } = parseFrontmatter(markdown)
 
       return {

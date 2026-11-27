@@ -5,12 +5,15 @@ import { Breadcrumbs } from '../../components/ui/Breadcrumbs'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Section } from '../../components/ui/Section'
+import { pageMetadata } from '../../lib/seo'
 import { contact } from '../../lib/tokens'
 
-export const metadata: Metadata = {
-  title: 'Contact / Get a Quote',
-  description: 'Get in touch with Shree Anand for wedding planning, décor, catering and event management enquiries in Noida.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact Us & Get a Quote | Shree Anand Caterers & Decorators',
+  description:
+    'Call, WhatsApp or send an enquiry to Shree Anand Caterers & Decorators in Noida for wedding planning, catering, décor and event management quotes.',
+  path: '/contact',
+})
 
 export default function ContactPage() {
   return (
@@ -18,6 +21,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact / Get a Quote' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="Contact us"
           title="Tell us about your event and we’ll help shape the plan"
           description="Share the basics and we’ll guide the next step with a response tailored to your celebration, venue and guest count."

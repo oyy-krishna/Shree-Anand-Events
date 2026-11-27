@@ -5,11 +5,14 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Section } from '../../components/ui/Section'
 import { StatsRow } from '../../components/ui/StatsRow'
+import { pageMetadata } from '../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About Us',
-  description: 'Learn about Shree Anand, our philosophy, service approach and the team behind premium wedding and event planning in Noida.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'About Us | Shree Anand Caterers & Decorators, Noida',
+  description:
+    'Since 1985, Shree Anand Caterers & Decorators have served 2500+ clients and 2000+ events in Noida with a 400+ member team for weddings, catering and décor.',
+  path: '/about',
+})
 
 const values = [
   {
@@ -38,8 +41,9 @@ export default function AboutPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="About us"
-          title="Luxury wedding and event planning rooted in thoughtful, personal execution"
+          title="About Shree Anand Caterers & Decorators"
           description="Shree Anand Caterers & Decorators creates premium, warm and memorable experiences for weddings, social gatherings and personal celebrations across Noida and beyond."
         >
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">

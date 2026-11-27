@@ -5,11 +5,14 @@ import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { FAQAccordion } from '../../../components/ui/FAQAccordion'
 import { Section } from '../../../components/ui/Section'
+import { pageMetadata } from '../../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Catering',
-  description: 'Catering service planning with hospitality coordination, buffet styling and guest experience management for weddings and events.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Wedding Caterers in Noida | Shree Anand Caterers & Decorators',
+  description:
+    'Wedding caterers in Noida since 1985: Shree Anand plans the menu and service flow around your guests, venue and event style. Share your guest count for a quote.',
+  path: '/services/catering',
+})
 
 const placeholderCards = [
   {
@@ -51,8 +54,9 @@ export default function CateringPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Catering' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="Catering"
-          title="Hospitality designed around the mood, rhythm and warmth of your event"
+          title="Wedding caterers in Noida, planned around your guests"
           description="The catering experience should feel generous, comfortable and polished from the first welcome to the final course."
         >
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">

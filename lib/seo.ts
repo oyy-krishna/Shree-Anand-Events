@@ -1,0 +1,46 @@
+import type { Metadata } from 'next'
+
+export const BRAND_NAME = 'Shree Anand Caterers & Decorators'
+
+// Real photo from public/images/Pictures (1600x1066), used when a page has no image of its own.
+export const DEFAULT_OG_IMAGE = {
+  url: '/images/Pictures/Jhumar.jpeg',
+  width: 1600,
+  height: 1066,
+  alt: 'Event entrance with burgundy and gold drapes and a chandelier inside a gold bead-string curtain',
+}
+
+type PageMetadataInput = {
+  /** Full <title>; used as-is (no template) so every title can be tuned to ~50–60 characters. */
+  title: string
+  /** ~140–160 characters. */
+  description: string
+  /** Path starting with "/", resolved against metadataBase for canonical and og:url. */
+  path: string
+  type?: 'website' | 'article'
+  publishedTime?: string
+}
+
+export function pageMetadata({ title, description, path, type = 'website', publishedTime }: PageMetadataInput): Metadata {
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type,
+      url: path,
+      title,
+      description,
+      siteName: BRAND_NAME,
+      locale: 'en_IN',
+      images: [DEFAULT_OG_IMAGE],
+      ...(publishedTime ? { publishedTime } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
+  }
+}

@@ -3,33 +3,32 @@ import type { Metadata, Viewport } from 'next'
 import { Footer } from '../components/layout/Footer'
 import { FloatingActions } from '../components/layout/FloatingActions'
 import { Header } from '../components/layout/Header'
+import { BRAND_NAME, DEFAULT_OG_IMAGE } from '../lib/seo'
 import './globals.css'
 
+// Pages set their own title/description/canonical/OG via lib/seo.ts; these are fallbacks.
 export const metadata: Metadata = {
   title: {
-    default: 'Shree Anand Caterers & Decorators | Wedding Planner in Noida',
-    template: '%s | Shree Anand',
+    default: `Wedding Planners in Noida | ${BRAND_NAME}`,
+    template: `%s | ${BRAND_NAME}`,
   },
   description:
-    'Shree Anand Caterers & Decorators — a one-stop hub for wedding planning, catering, decoration and event management in Noida, Uttar Pradesh. We create, you celebrate.',
-  keywords: [
-    'wedding planner noida',
-    'wedding caterers noida',
-    'event decorator noida',
-    'shree anand caterers',
-    'wedding decoration noida',
-    'birthday party planner noida',
-    'corporate event management noida',
-  ],
-  authors: [{ name: 'Shree Anand Caterers & Decorators' }],
-  creator: 'Shree Anand Caterers & Decorators',
+    'Shree Anand Caterers & Decorators: wedding planning, catering, decoration and event management in Noida, Uttar Pradesh, since 1985. We create, you celebrate.',
+  applicationName: BRAND_NAME,
+  authors: [{ name: BRAND_NAME }],
+  creator: BRAND_NAME,
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shreeanandevents.com',
   ),
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    siteName: 'Shree Anand Caterers & Decorators',
+    siteName: BRAND_NAME,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,

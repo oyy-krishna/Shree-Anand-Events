@@ -7,13 +7,15 @@ import { FAQAccordion } from '../components/ui/FAQAccordion'
 import { Section } from '../components/ui/Section'
 import { StatsRow } from '../components/ui/StatsRow'
 import { Button } from '../components/ui/Button'
+import { pageMetadata } from '../lib/seo'
 import { galleryHighlights, heroImageData, homeFaqs, services, stats } from '../lib/site-data'
 
-export const metadata: Metadata = {
-  title: 'Shree Anand Caterers & Decorators | Wedding Planner in Noida',
+export const metadata: Metadata = pageMetadata({
+  title: 'Wedding Planners in Noida | Shree Anand Caterers & Decorators',
   description:
-    'Luxury wedding planning, catering, décor and event management in Noida. We create and you celebrate.',
-}
+    'Shree Anand Caterers & Decorators are wedding planners in Noida since 1985, handling catering, décor and complete event management. Share your date for a quote.',
+  path: '/',
+})
 
 export default function HomePage() {
   return (
@@ -23,7 +25,7 @@ export default function HomePage() {
           <div className="absolute inset-0">
             <Image
               src={heroImageData}
-              alt="Premium wedding décor with rich draping, warm chandeliers and elegant seating"
+              alt=""
               fill
               priority
               className="object-cover opacity-35"
@@ -36,12 +38,14 @@ export default function HomePage() {
               <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-gold-primary)]">
                 Since 1985
               </p>
-              <h1 className="mt-4 text-display font-serif text-[var(--color-gold-primary)]">
-                Shree Anand
+              <h1>
+                <span className="mt-4 block text-display font-serif text-[var(--color-gold-primary)]">
+                  Shree Anand
+                </span>
+                <span className="mt-4 block font-sans text-sm leading-normal uppercase tracking-[0.18em] text-[var(--color-white)]/85">
+                  Wedding planners in Noida • caterers &amp; decorators
+                </span>
               </h1>
-              <p className="mt-4 text-sm uppercase tracking-[0.18em] text-[var(--color-white)]/85">
-                Wedding planner • caterers &amp; decorators • event management
-              </p>
               <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--color-white)]/80">
                 We create and you celebrate. From intimate family milestones to grand wedding experiences, we turn every event into a memorable story.
               </p>
@@ -72,7 +76,7 @@ export default function HomePage() {
                 <div className="relative overflow-hidden rounded-[1rem] border border-[var(--color-gold-primary)]/40">
                   <Image
                     src={heroImageData}
-                    alt="Luxury premium wedding décor concept with rich draped venue styling"
+                    alt="Wedding entrance decorated by Shree Anand with burgundy and gold drapes and a chandelier inside a gold bead curtain"
                     width={760}
                     height={980}
                     className="h-[420px] w-full object-cover sm:h-[500px]"
@@ -143,6 +147,7 @@ export default function HomePage() {
                     src={item.image}
                     alt={item.alt}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>

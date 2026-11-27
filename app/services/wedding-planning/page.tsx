@@ -5,11 +5,14 @@ import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { FAQAccordion } from '../../../components/ui/FAQAccordion'
 import { Section } from '../../../components/ui/Section'
+import { pageMetadata } from '../../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Wedding Planning',
-  description: 'Wedding planning support for venue coordination, design direction, guest flow and on-day management with a premium, personal touch.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Wedding Planning Services | Shree Anand Caterers & Decorators',
+  description:
+    'End-to-end wedding planning by Shree Anand: venue coordination, décor direction, catering, guest flow and on-day management, so your family can enjoy the day.',
+  path: '/services/wedding-planning',
+})
 
 const planningSteps = [
   {
@@ -51,6 +54,7 @@ export default function WeddingPlanningPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Wedding Planning' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="Wedding Planning"
           title="A celebration plan that feels effortless from the first conversation to the final farewell"
           description="Wedding planning is about balancing emotional moments with operational precision so your day remains joyful, calm and beautifully organised."

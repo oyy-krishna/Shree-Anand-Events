@@ -5,11 +5,14 @@ import { Button } from '../../../components/ui/Button'
 import { Card } from '../../../components/ui/Card'
 import { FAQAccordion } from '../../../components/ui/FAQAccordion'
 import { Section } from '../../../components/ui/Section'
+import { pageMetadata } from '../../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Event Management',
-  description: 'Corporate events, birthdays, anniversaries and family celebrations managed with structure, polish and guest-first planning.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Corporate Event Management in Noida | Shree Anand',
+  description:
+    'Corporate event management in Noida for company events and launches, plus birthdays and family celebrations, by Shree Anand Caterers & Decorators since 1985.',
+  path: '/services/event-management',
+})
 
 const eventTypes = [
   'Corporate events and launches',
@@ -39,8 +42,9 @@ export default function EventManagementPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Event Management' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="Event Management"
-          title="Professional planning for celebrations that need structure, elegance and warmth"
+          title="Corporate event management in Noida, with the same care as a wedding"
           description="Whether the event is intimate or large-scale, strong planning and clear communication keep the experience polished and comfortable for everyone involved."
         >
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

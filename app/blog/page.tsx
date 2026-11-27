@@ -5,11 +5,14 @@ import { Breadcrumbs } from '../../components/ui/Breadcrumbs'
 import { Card } from '../../components/ui/Card'
 import { Section } from '../../components/ui/Section'
 import { getAllPosts } from '../../lib/blog-data'
+import { pageMetadata } from '../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Planning ideas, décor inspiration, budgeting guidance and catering advice for premium weddings and events.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Wedding Planning Blog | Shree Anand Caterers & Decorators',
+  description:
+    'Wedding planning ideas, décor inspiration, budgeting tips and catering advice from Shree Anand Caterers & Decorators, wedding planners in Noida since 1985.',
+  path: '/blog',
+})
 
 const categories = ['Decoration ideas', 'Catering guides', 'Budgeting', 'Planning advice']
 
@@ -21,8 +24,9 @@ export default function BlogPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="Blog"
-          title="Ideas, guidance and practical planning notes for memorable events"
+          title="Wedding and event planning ideas"
           description="A growing set of guidance posts with real event-planning insights and gentle review notes where a fact still needs confirmation."
           align="center"
         >

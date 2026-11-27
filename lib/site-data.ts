@@ -67,10 +67,10 @@ export const stats: StatItem[] = [
 ]
 
 export const galleryHighlights: GalleryHighlight[] = [
-  { title: 'Wedding décor', image: galleryOne, alt: 'Wedding décor scene with warm lighting and floral styling' },
-  { title: 'Luxury venue setup', image: galleryTwo, alt: 'Luxury event venue lounge with elegant seating and soft warm tones' },
-  { title: 'Stage styling', image: galleryThree, alt: 'Decorative event stage with floral arrangements and chandeliers' },
-  { title: 'Premium theme concept', image: galleryFour, alt: 'Premium wedding theme concept with layered draping and rich warm palette' },
+  { title: 'Chandelier canopy', image: galleryOne, alt: 'Crystal chandeliers hanging beneath a crisscrossed burgundy fabric ceiling at a wedding' },
+  { title: 'Statement entrance', image: galleryTwo, alt: 'Mirror-mosaic winged horse sculpture under a crystal chandelier at a wedding entrance' },
+  { title: 'Stage styling', image: galleryThree, alt: 'Wedding stage with painted peacock and elephant panels, crystal chandeliers and hanging greenery' },
+  { title: 'Traditional accents', image: galleryFour, alt: 'Polished brass Nandi sculpture used as a traditional wedding décor accent' },
 ]
 
 export const homeFaqs = [

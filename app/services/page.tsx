@@ -4,11 +4,14 @@ import { Breadcrumbs } from '../../components/ui/Breadcrumbs'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Section } from '../../components/ui/Section'
+import { pageMetadata } from '../../lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Our Services',
-  description: 'Wedding planning, catering, décor design and event management services for premium celebrations in Noida.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Wedding Services in Noida | Shree Anand Caterers & Decorators',
+  description:
+    'Explore wedding planning, wedding catering, decoration and corporate event management services in Noida from Shree Anand Caterers & Decorators, since 1985.',
+  path: '/services',
+})
 
 const services = [
   {
@@ -39,8 +42,9 @@ export default function ServicesPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Our Services' }]} />
       <main>
         <Section
+          headingLevel={1}
           eyebrow="Our services"
-          title="One team, one story, every detail covered"
+          title="Wedding and event services in Noida"
           description="From celebration planning to decoration and guest hospitality, our services are built to keep the experience seamless and memorable."
           align="center"
         >
