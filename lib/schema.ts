@@ -37,7 +37,7 @@ export function businessSchema() {
       addressCountry: 'IN',
     },
     areaServed: noida,
-    sameAs: [contact.facebook],
+    sameAs: [contact.facebook, contact.instagram, contact.youtube],
   }
 }
 

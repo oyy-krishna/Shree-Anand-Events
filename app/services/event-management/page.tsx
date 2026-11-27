@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 
 import { Breadcrumbs } from '../../../components/ui/Breadcrumbs'
 import { Button } from '../../../components/ui/Button'
@@ -6,6 +7,7 @@ import { Card } from '../../../components/ui/Card'
 import { FAQAccordion } from '../../../components/ui/FAQAccordion'
 import { Section } from '../../../components/ui/Section'
 import { JsonLd } from '../../../components/seo/JsonLd'
+import { galleryItems } from '../../../lib/gallery-data'
 import { faqSchema, serviceSchema } from '../../../lib/schema'
 import { pageMetadata } from '../../../lib/seo'
 
@@ -16,12 +18,19 @@ export const metadata: Metadata = pageMetadata({
   path: '/services/event-management',
 })
 
+// Event types as listed in the client's brochure and company profile (Client info/, 27-11-2026).
 const eventTypes = [
-  'Corporate events and launches',
-  'Birthdays and family celebrations',
-  'Anniversaries and milestone gatherings',
-  'Private parties and curated social events',
+  'Corporate events',
+  'Corporate lunch & dinner',
+  'Weddings & ring ceremonies',
+  'Birthday & kitty parties',
+  'House warming',
+  'Cocktail & farm house parties',
+  'Get-togethers & hi-tea',
+  'Day and night parties',
 ]
+
+const themePhotos = galleryItems.filter((item) => item.category === 'Theme Décor')
 
 const faqs = [
   {
@@ -47,9 +56,9 @@ export default function EventManagementPage() {
           headingLevel={1}
           eyebrow="Event Management"
           title="Corporate event management in Noida, with the same care as a wedding"
-          description="Whether the event is intimate or large-scale, strong planning and clear communication keep the experience polished and comfortable for everyone involved."
+          description="From corporate lunches and theme celebrations to birthdays, kitty parties and house warmings, we handle the décor, catering and on-the-day running, so you can host. For a child's birthday party, that includes the décor, activities, invites and takeaways."
         >
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {eventTypes.map((item) => (
               <Card key={item} className="p-5">
                 <p className="text-sm leading-7 text-[var(--color-burgundy)]/80">{item}</p>
@@ -82,6 +91,26 @@ export default function EventManagementPage() {
               </ul>
             </Card>
           </div>
+        </Section>
+
+        <Section
+          eyebrow="Theme décor"
+          title="A tricolour theme celebration we styled"
+          description="Saffron, white and green drapes, balloon pillars and themed seating for an outdoor celebration."
+          className="pt-0"
+        >
+          <ul className="grid gap-5 sm:grid-cols-3">
+            {themePhotos.map((photo) => (
+              <li key={photo.id}>
+                <Card className="overflow-hidden">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+                  </div>
+                  <p className="p-4 text-sm text-[var(--color-near-black)]">{photo.title}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section eyebrow="FAQs" title="Questions clients often ask">

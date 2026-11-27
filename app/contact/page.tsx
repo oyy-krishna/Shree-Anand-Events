@@ -35,6 +35,14 @@ export default function ContactPage() {
                   <li>Phone: <a href={`tel:${contact.phone2.replace(/\s+/g, '')}`} className="font-medium text-[var(--color-gold-dark)]">{contact.phone2}</a></li>
                   <li>Email: <a href={`mailto:${contact.email}`} className="font-medium text-[var(--color-gold-dark)]">{contact.email}</a></li>
                   <li>Address: {contact.address.full}</li>
+                  <li>
+                    Follow us:{' '}
+                    <a href={contact.instagram} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--color-gold-dark)]">Instagram</a>
+                    {' · '}
+                    <a href={contact.youtube} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--color-gold-dark)]">YouTube</a>
+                    {' · '}
+                    <a href={contact.facebook} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--color-gold-dark)]">Facebook</a>
+                  </li>
                 </ul>
               </Card>
 

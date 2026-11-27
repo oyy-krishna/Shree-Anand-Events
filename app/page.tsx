@@ -50,7 +50,7 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--color-white)]/80">
-                We create and you celebrate. From intimate family milestones to grand wedding experiences, we turn every event into a memorable story.
+                We create and you celebrate. Crafting unforgettable celebrations with exquisite catering, elegant décor and seamless execution, for weddings, ring ceremonies, corporate events and family parties.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">

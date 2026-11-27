@@ -6,8 +6,16 @@ const quickLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
+  { label: 'Catering Menu', href: '/services/catering/menu' },
   { label: 'Pictures', href: '/pictures' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
+]
+
+const socialLinks = [
+  { label: 'Instagram', href: contact.instagram },
+  { label: 'YouTube', href: contact.youtube },
+  { label: 'Facebook', href: contact.facebook },
 ]
 
 export function Footer() {
@@ -19,10 +27,24 @@ export function Footer() {
             <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-gold-primary)]">
               Shree Anand
             </p>
-            <h3 className="mt-3 text-2xl text-[var(--color-white)]">Wedding Planner</h3>
+            <p className="mt-3 font-serif text-2xl text-[var(--color-white)]">Caterers &amp; Decorators</p>
             <p className="mt-4 max-w-md text-sm leading-7 text-[var(--color-white)]/75">
               {brandLines.tagline5}
             </p>
+            <ul className="mt-6 flex flex-wrap gap-3" aria-label="Shree Anand on social media">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex rounded-full border border-[var(--color-gold-primary)]/60 px-4 py-2 text-xs uppercase tracking-[0.12em] text-[var(--color-white)]/90 transition-colors hover:bg-[var(--color-gold-primary)] hover:text-[var(--color-near-black)]"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>

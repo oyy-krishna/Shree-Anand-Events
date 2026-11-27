@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { Breadcrumbs } from '../../../components/ui/Breadcrumbs'
 import { Button } from '../../../components/ui/Button'
@@ -35,7 +36,23 @@ const planningSteps = [
   },
 ]
 
+// From the client's company profile (Client info/Shree Anand Profile.pdf, 27-11-2026).
+const oneStopServices = [
+  'Venue selection',
+  'Hotel booking',
+  'Hospitality',
+  'Décor recommendation',
+  'Catering',
+  'Celebrity management',
+  'Entertainment options',
+]
+
 const faqs = [
+  {
+    question: 'What does your wedding planning cover?',
+    answer:
+      'We are a one-stop hub for wedding planning: venue selection, hotel booking, hospitality, décor recommendation, catering, celebrity management and entertainment options, coordinated by one team.',
+  },
   {
     question: 'Can I plan a wedding with a smaller guest list or a destination-style flow?',
     answer: 'Yes. The process can be tailored around your guest count, venue setting and the type of celebration you want to create.',
@@ -55,7 +72,7 @@ export default function WeddingPlanningPage() {
           headingLevel={1}
           eyebrow="Wedding Planning"
           title="A celebration plan that feels effortless from the first conversation to the final farewell"
-          description="Wedding planning is about balancing emotional moments with operational precision so your day remains joyful, calm and beautifully organised."
+          description="Already booked the venue and some services? Our team can pull those details together, coordinate everyone and oversee the day, so your family can enjoy a hassle-free and memorable celebration."
         >
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {planningSteps.map((step) => (
@@ -66,6 +83,28 @@ export default function WeddingPlanningPage() {
               </Card>
             ))}
           </div>
+        </Section>
+
+        <Section
+          eyebrow="One-stop hub"
+          title="Everything your wedding needs, from one team"
+          description="We are a one-stop hub for all your event and wedding planning requirements."
+          className="pt-0"
+        >
+          <ul className="flex flex-wrap gap-3">
+            {oneStopServices.map((service) => (
+              <li
+                key={service}
+                className="rounded-full border border-[var(--color-gold-primary)] bg-[var(--color-white)] px-4 py-2 text-sm text-[var(--color-burgundy)]"
+              >
+                {service}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm leading-7 text-[var(--color-burgundy)]/80">
+            See our <Link href="/services/catering/menu" className="font-medium text-[var(--color-gold-dark)] underline underline-offset-4">wedding catering menu</Link> and{' '}
+            <Link href="/services/decoration-design" className="font-medium text-[var(--color-gold-dark)] underline underline-offset-4">wedding decoration</Link> work.
+          </p>
         </Section>
 
         <Section

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 
 import { Breadcrumbs } from '../../../components/ui/Breadcrumbs'
 import { Button } from '../../../components/ui/Button'
@@ -6,6 +7,7 @@ import { Card } from '../../../components/ui/Card'
 import { FAQAccordion } from '../../../components/ui/FAQAccordion'
 import { Section } from '../../../components/ui/Section'
 import { JsonLd } from '../../../components/seo/JsonLd'
+import { galleryItems } from '../../../lib/gallery-data'
 import { faqSchema, serviceSchema } from '../../../lib/schema'
 import { pageMetadata } from '../../../lib/seo'
 
@@ -27,6 +29,10 @@ const decorFocus = [
   'Premium floral and decorative filler styling',
 ]
 
+const decorPhotos = ['gold-mandap', 'golden-wedding-stage', 'floral-wall-stage', 'floral-string-walkway', 'greenery-canopy-entrance', 'purple-flower-entrance']
+  .map((id) => galleryItems.find((item) => item.id === id))
+  .filter((item) => item !== undefined)
+
 const faqs = [
   {
     question: 'Can the décor style match my wedding mood or colour story?',
@@ -47,7 +53,7 @@ export default function DecorationDesignPage() {
           headingLevel={1}
           eyebrow="Decoration & Design"
           title="Wedding decorators in Noida for stages, mandaps and entrances"
-          description="From luxe entrances to stage moments and guest lounge styling, the décor language should feel immersive without ever losing calm elegance."
+          description="We decorate with a wide variety of entrance themes and have 100+ décor setups ready, with options for both day and night functions. From the entrance and walkway to the stage, mandap and guest lounges, every space is styled to feel immersive and welcoming."
         >
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {decorFocus.map((item) => (
@@ -55,6 +61,35 @@ export default function DecorationDesignPage() {
                 <p className="text-sm leading-7 text-[var(--color-burgundy)]/80">{item}</p>
               </Card>
             ))}
+          </div>
+        </Section>
+
+        <Section
+          eyebrow="From our events"
+          title="Stages, mandaps and entrances we have decorated"
+          className="pt-0"
+        >
+          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {decorPhotos.map((photo) => (
+              <li key={photo.id}>
+                <Card className="overflow-hidden">
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="p-4 text-sm text-[var(--color-near-black)]">{photo.title}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/pictures">See all pictures</Button>
+            <Button href="/services/catering/menu" variant="ghost">Pair it with our catering menu</Button>
           </div>
         </Section>
 

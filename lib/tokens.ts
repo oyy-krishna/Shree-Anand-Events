@@ -75,6 +75,9 @@ export const contact = {
   whatsapp: '919818523902', // international format for wa.me — confirm F7
   email: 'Shreeanand.caterers7@gmail.com',
   facebook: 'https://www.facebook.com/ShreeAnandcaterers',
+  // Supplied by the client on 27-11-2026 (Client info/ folder); tracking params removed.
+  instagram: 'https://www.instagram.com/shreeanand_events',
+  youtube: 'https://www.youtube.com/@shreeanandevents',
   address: {
     line1: 'Plot #1, Sector 65',
     line2: 'FNG Expressway Service Rd',
