@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 
 export const BRAND_NAME = 'Shree Anand Caterers & Decorators'
 
-// Real photo from public/images/Pictures (1600x1066), used when a page has no image of its own.
+// 1200x630 (1.91:1) crop of public/images/Pictures/Jhumar.jpeg, the size social platforms expect.
 export const DEFAULT_OG_IMAGE = {
-  url: '/images/Pictures/Jhumar.jpeg',
-  width: 1600,
-  height: 1066,
+  url: '/images/og/shree-anand-og.jpg',
+  width: 1200,
+  height: 630,
   alt: 'Event entrance with burgundy and gold drapes and a chandelier inside a gold bead-string curtain',
 }
 
