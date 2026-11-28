@@ -27,7 +27,7 @@ export default function BlogPage() {
           headingLevel={1}
           eyebrow="Blog"
           title="Wedding and event planning ideas"
-          description="A growing set of guidance posts with real event-planning insights and gentle review notes where a fact still needs confirmation."
+          description="Wedding planning, décor, budgeting and catering guides from the Shree Anand team in Noida."
           align="center"
         >
           <div className="flex flex-wrap justify-center gap-3">
