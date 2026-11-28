@@ -31,8 +31,8 @@ export default function ContactPage() {
               <Card className="p-6">
                 <h3 className="text-2xl text-[var(--color-near-black)]">Get in touch</h3>
                 <ul className="mt-5 space-y-3 text-sm leading-7 text-[var(--color-burgundy)]/80">
-                  <li>Phone: <a href={`tel:${contact.phone1.replace(/\s+/g, '')}`} className="font-medium text-[var(--color-gold-dark)]">{contact.phone1}</a></li>
-                  <li>Phone: <a href={`tel:${contact.phone2.replace(/\s+/g, '')}`} className="font-medium text-[var(--color-gold-dark)]">{contact.phone2}</a></li>
+                  <li>{contact.phone1Name}: <a href={`tel:${contact.phone1.replace(/\s+/g, '')}`} className="font-medium text-[var(--color-gold-dark)]">{contact.phone1}</a></li>
+                  <li>{contact.phone2Name}: <a href={`tel:${contact.phone2.replace(/\s+/g, '')}`} className="font-medium text-[var(--color-gold-dark)]">{contact.phone2}</a></li>
                   <li>Email: <a href={`mailto:${contact.email}`} className="font-medium text-[var(--color-gold-dark)]">{contact.email}</a></li>
                   <li>Address: {contact.address.full}</li>
                   <li>

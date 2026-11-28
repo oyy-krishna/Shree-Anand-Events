@@ -69,12 +69,12 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-[var(--color-white)]/80">
               <li>
                 <a href={`tel:${contact.phone1.replace(/\s+/g, '')}`} className="hover:text-[var(--color-gold-primary)]">
-                  {contact.phone1}
+                  {contact.phone1Name}: {contact.phone1}
                 </a>
               </li>
               <li>
                 <a href={`tel:${contact.phone2.replace(/\s+/g, '')}`} className="hover:text-[var(--color-gold-primary)]">
-                  {contact.phone2}
+                  {contact.phone2Name}: {contact.phone2}
                 </a>
               </li>
               <li>

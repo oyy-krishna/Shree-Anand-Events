@@ -70,10 +70,13 @@ export const businessStats = {
 // ── Contact details ───────────────────────────────────────────────────────────
 
 export const contact = {
+  // Phone numbers, contact names and email supplied by the client on 28-11-2026 (Client info/contact info.docx).
   phone1: '+91 98185 23902',
+  phone1Name: 'Sunil Anand',
   phone2: '+91 99715 07990',
-  whatsapp: '919818523902', // international format for wa.me — confirm F7
-  email: 'Shreeanand.caterers7@gmail.com',
+  phone2Name: 'Vivek Anand',
+  whatsapp: '919818523902', // international format for wa.me
+  email: 'info.shreeanandcaterer@gmail.com',
   facebook: 'https://www.facebook.com/ShreeAnandcaterers',
   // Supplied by the client on 27-11-2026 (Client info/ folder); tracking params removed.
   instagram: 'https://www.instagram.com/shreeanand_events',
