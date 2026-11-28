@@ -52,7 +52,7 @@ export default function ServicesPage() {
             {services.map((service) => (
               <Card key={service.title} className="flex h-full flex-col p-6">
                 <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-gold-dark)]">Service</p>
-                <h3 className="mt-4 text-2xl text-[var(--color-near-black)]">{service.title}</h3>
+                <h2 className="mt-4 text-2xl text-[var(--color-near-black)]">{service.title}</h2>
                 <p className="mt-4 flex-1 text-sm leading-7 text-[var(--color-burgundy)]/80">{service.summary}</p>
                 <div className="mt-6">
                   <Button href={service.href}>View service</Button>

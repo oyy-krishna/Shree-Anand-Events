@@ -78,7 +78,7 @@ export default function WeddingPlanningPage() {
             {planningSteps.map((step) => (
               <Card key={step.title} className="p-6">
                 <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-gold-dark)]">Phase</p>
-                <h3 className="mt-4 text-2xl text-[var(--color-near-black)]">{step.title}</h3>
+                <h2 className="mt-4 text-2xl text-[var(--color-near-black)]">{step.title}</h2>
                 <p className="mt-3 text-sm leading-7 text-[var(--color-burgundy)]/80">{step.text}</p>
               </Card>
             ))}

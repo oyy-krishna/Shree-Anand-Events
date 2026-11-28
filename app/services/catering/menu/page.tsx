@@ -11,7 +11,7 @@ import { pageMetadata } from '../../../../lib/seo'
 export const metadata: Metadata = pageMetadata({
   title: 'Catering Menu | Shree Anand Caterers & Decorators, Noida',
   description:
-    'The full Shree Anand catering menu for weddings and parties in Noida: welcome drinks, chaat, Punjabi and Rajasthani counters, live pasta, Pan-Asian and desserts.',
+    'The Shree Anand catering menu for weddings and parties in Noida: welcome drinks, chaat, Punjabi and Rajasthani counters, live pasta, Pan-Asian and desserts.',
   path: '/services/catering/menu',
 })
 

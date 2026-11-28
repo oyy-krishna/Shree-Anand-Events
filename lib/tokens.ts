@@ -15,7 +15,7 @@ export const colors = {
   // Gold — sampled from the gold crest logo
   goldPrimary: '#cdaa58',
   goldLight: '#e8bc5d',
-  goldDark: '#8d651f',
+  goldDark: '#7a5617', // darkened from #8d651f on 28-11-2026 for WCAG AA on cream-deep
 
   // Cream — logo background and light page surfaces
   cream: '#fdf6e4',

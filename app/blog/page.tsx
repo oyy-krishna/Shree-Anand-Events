@@ -43,7 +43,7 @@ export default function BlogPage() {
               <Card key={post.slug} className="overflow-hidden">
                 <div className="p-6">
                   <p className="text-xs uppercase tracking-[0.16em] text-[var(--color-gold-dark)]">{post.category}</p>
-                  <h3 className="mt-3 text-2xl text-[var(--color-near-black)]">{post.title}</h3>
+                  <h2 className="mt-3 text-2xl text-[var(--color-near-black)]">{post.title}</h2>
                   <p className="mt-3 text-sm text-[var(--color-burgundy)]/70">
                     {new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · {post.readTime}
                   </p>

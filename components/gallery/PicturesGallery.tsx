@@ -65,7 +65,8 @@ export function PicturesGallery() {
         {filteredItems.map((item) => (
           <li key={item.id}>
             <Card className="overflow-hidden">
-              <button type="button" onClick={() => setSelectedId(item.id)} className="block w-full text-left" aria-label={`Enlarge: ${item.title}`}>
+              <button type="button" onClick={() => setSelectedId(item.id)} className="block w-full text-left">
+                <span className="sr-only">Enlarge photo: </span>
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={item.src}
@@ -77,7 +78,7 @@ export function PicturesGallery() {
                 </div>
                 <div className="p-4">
                   <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-gold-dark)]">{item.category}</p>
-                  <h3 className="mt-2 text-xl text-[var(--color-near-black)]">{item.title}</h3>
+                  <h2 className="mt-2 text-xl text-[var(--color-near-black)]">{item.title}</h2>
                 </div>
               </button>
             </Card>

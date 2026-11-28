@@ -29,7 +29,7 @@ export default function ContactPage() {
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="space-y-6">
               <Card className="p-6">
-                <h3 className="text-2xl text-[var(--color-near-black)]">Get in touch</h3>
+                <h2 className="text-2xl text-[var(--color-near-black)]">Get in touch</h2>
                 <ul className="mt-5 space-y-3 text-sm leading-7 text-[var(--color-burgundy)]/80">
                   <li>{contact.phone1Name}: <a href={`tel:${contact.phone1.replace(/\s+/g, '')}`} className="font-medium text-[var(--color-gold-dark)]">{contact.phone1}</a></li>
                   <li>{contact.phone2Name}: <a href={`tel:${contact.phone2.replace(/\s+/g, '')}`} className="font-medium text-[var(--color-gold-dark)]">{contact.phone2}</a></li>
@@ -47,7 +47,7 @@ export default function ContactPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-2xl text-[var(--color-near-black)]">What happens next</h3>
+                <h2 className="text-2xl text-[var(--color-near-black)]">What happens next</h2>
                 <p className="mt-4 text-sm leading-7 text-[var(--color-burgundy)]/80">
                   We will discuss your event requirements, date and venue details with you before finalising the planning approach.
                 </p>

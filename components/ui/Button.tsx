@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 type ButtonProps = {
   href?: string
   children: ReactNode
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
   className?: string
   external?: boolean
 }
@@ -24,6 +24,9 @@ export function Button({
       'border-[var(--color-gold-primary)] bg-[var(--color-gold-primary)] text-[var(--color-near-black)] hover:bg-[var(--color-gold-light)]',
     secondary:
       'border-[var(--color-gold-primary)] bg-transparent text-[var(--color-gold-primary)] hover:bg-[var(--color-gold-primary)] hover:text-[var(--color-near-black)]',
+    // For light (cream/white) backgrounds; secondary's gold text fails contrast there.
+    outline:
+      'border-[var(--color-gold-dark)] bg-transparent text-[var(--color-gold-dark)] hover:bg-[var(--color-gold-primary)] hover:text-[var(--color-near-black)]',
     ghost:
       'border-transparent bg-[var(--color-wine)] text-[var(--color-white)] hover:bg-[var(--color-burgundy)]',
   }[variant]

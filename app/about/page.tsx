@@ -48,7 +48,7 @@ export default function AboutPage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-4">
                 <Button href="/services">Our services</Button>
-                <Button href="/contact" variant="secondary">Get a quote</Button>
+                <Button href="/contact" variant="outline">Get a quote</Button>
               </div>
             </div>
             <Card className="p-6">

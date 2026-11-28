@@ -30,7 +30,9 @@ export default function HomePage() {
               src={heroImageData}
               alt=""
               fill
-              priority
+              preload
+              fetchPriority="high"
+              sizes="100vw"
               className="object-cover opacity-35"
             />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(13,10,8,0.2),_rgba(20,8,11,0.75))]" />
@@ -44,7 +46,7 @@ export default function HomePage() {
               <h1>
                 <span className="mt-4 block text-display font-serif text-[var(--color-gold-primary)]">
                   Shree Anand
-                </span>
+                </span>{' '}
                 <span className="mt-4 block font-sans text-sm leading-normal uppercase tracking-[0.18em] text-[var(--color-white)]/85">
                   Wedding planners in Noida • caterers &amp; decorators
                 </span>
@@ -120,7 +122,7 @@ export default function HomePage() {
                 </p>
                 <div className="mt-6">
                   <Button href={service.href} variant="ghost">
-                    Learn more
+                    Learn more<span className="sr-only"> about {service.title}</span>
                   </Button>
                 </div>
               </Card>

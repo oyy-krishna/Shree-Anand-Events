@@ -18,6 +18,7 @@ export function Header() {
               src="/images/logo/shree-anand-crest-logo.jpg"
               alt=""
               fill
+              sizes="48px"
               className="object-cover"
             />
           </div>

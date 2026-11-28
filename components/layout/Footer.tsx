@@ -48,9 +48,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm uppercase tracking-[0.14em] text-[var(--color-gold-primary)]">
+            <h2 className="text-sm uppercase tracking-[0.14em] text-[var(--color-gold-primary)]">
               Quick links
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm text-[var(--color-white)]/80">
               {quickLinks.map((link) => (
                 <li key={link.label}>
@@ -63,9 +63,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm uppercase tracking-[0.14em] text-[var(--color-gold-primary)]">
+            <h2 className="text-sm uppercase tracking-[0.14em] text-[var(--color-gold-primary)]">
               Contact
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm text-[var(--color-white)]/80">
               <li>
                 <a href={`tel:${contact.phone1.replace(/\s+/g, '')}`} className="hover:text-[var(--color-gold-primary)]">
