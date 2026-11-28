@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Footer } from '../components/layout/Footer'
 import { FloatingActions } from '../components/layout/FloatingActions'
 import { Header } from '../components/layout/Header'
+import { Analytics } from '../components/seo/Analytics'
 import { JsonLd } from '../components/seo/JsonLd'
 import { businessSchema, websiteSchema } from '../lib/schema'
 import { BRAND_NAME, DEFAULT_OG_IMAGE } from '../lib/seo'
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FloatingActions />
         <JsonLd data={businessSchema()} />
         <JsonLd data={websiteSchema()} />
+        <Analytics />
       </body>
     </html>
   )

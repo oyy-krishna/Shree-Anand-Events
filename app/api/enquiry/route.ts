@@ -30,6 +30,10 @@ function allowedOrigin(origin: string | null): boolean {
   return allowed.has(origin)
 }
 
+// Values pasted into the Vercel dashboard with surrounding quotes keep them, and Resend
+// rejects a quoted `from` with a 422, so trim whitespace and one pair of outer quotes.
+const envValue = (name: string) => process.env[name]?.trim().replace(/^(['"])(.*)$/, '$2').trim() || undefined
+
 const json = (status: number, success: boolean, message: string, extra: object = {}) =>
   NextResponse.json({ success, message, ...extra }, { status })
 
@@ -87,9 +91,9 @@ export async function POST(request: Request) {
     message: input.message.trim(),
   }
 
-  const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.CONTACT_EMAIL_TO
-  const from = process.env.CONTACT_EMAIL_FROM
+  const apiKey = envValue('RESEND_API_KEY')
+  const to = envValue('CONTACT_EMAIL_TO')
+  const from = envValue('CONTACT_EMAIL_FROM')
 
   if (apiKey && to && from) {
     const rows: Array<[string, string]> = [

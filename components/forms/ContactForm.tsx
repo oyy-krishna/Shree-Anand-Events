@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 
+import { trackEvent } from '../../lib/analytics'
 import { EVENT_TYPES, LIMITS, todayInIndia, validateEnquiry, type EnquiryErrors, type EnquiryInput } from '../../lib/enquiry'
 
 const initialState: EnquiryInput & { website: string } = {
@@ -75,6 +76,8 @@ export function ContactForm() {
 
       if (response.ok && payload.success) {
         setStatus({ type: 'success', message: payload.message })
+        // GA4 custom event; only the event type is sent, never personal details.
+        trackEvent('enquiry_submit', { event_type: form.eventType, form_location: window.location.pathname })
         setForm(initialState)
         startedAt.current = Date.now()
         return
